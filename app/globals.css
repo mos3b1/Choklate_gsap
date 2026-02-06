@@ -1,21 +1,50 @@
 @import "tailwindcss";
 
+/* Hide scrollbar universally */
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none;
+}
+
+html,
+body,
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  -ms-overflow-style: none;
+  /* IE and Edge */
+  scrollbar-width: none;
+  /* Firefox */
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+
+@theme {
+  --font-body: "Inter", sans-serif;
+  --font-accent: "Caveat", sans-serif;
+  --color-beige: #ffd000;
+  --color-black: #2c2c2c;
+  --color-brown: #571F01;
+  --color-orange: #FF6B57;
+  --color-blue: #489CD3;
+  --color-yellow: #FDD326;
+  --color-green: #9D9C3D;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  body {
+    @apply bg-[#ffd000] text-black font-body text-lg overflow-x-clip;
+  }
+
+  h2 {
+    @apply font-semibold text-7xl;
+  }
+}
+
+@layer components {
+  .inner-container {
+    @apply px-28;
+  }
+
+  img {
+    width: 100%;
   }
 }
 
@@ -23,4 +52,20 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+}
+
+html.lenis {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
 }
